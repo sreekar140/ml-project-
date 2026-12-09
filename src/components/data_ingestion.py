@@ -4,7 +4,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from src.logger import logging
 from src.exception import CustomException
-
+from src.components.data_transformatio import DataTransformation
 
 class DataIngestion:
     def initiate_data_ingestion(self):
@@ -37,7 +37,5 @@ class DataIngestion:
 if __name__ == "__main__":
     obj = DataIngestion()
     train_path, test_path = obj.initiate_data_ingestion()
-
-    print("Training data:", train_path)
-    print("Testing data:", test_path)
-    print("Current directory:", os.getcwd())
+    data_transformation = DataTransformation()
+    data_transformation.initiate_data_transformation(train_path,test_path)
