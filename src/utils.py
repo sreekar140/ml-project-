@@ -22,6 +22,7 @@ def evaluation(X_train,y_train,X_test,y_test,models,param):
     try:
         report={}
         for i in range(len(list(models))):
+
             model = list(models.values())[i]
             para=param[list(models.keys())[i]]
 
@@ -38,7 +39,16 @@ def evaluation(X_train,y_train,X_test,y_test,models,param):
             test_score = r2_score(y_test,y_test_pred)
 
             report[list(models.keys())[i]] = test_score
+
         return report
     
     except Exception as e:
         raise CustomException(e,sys)
+
+def load_object(file_path):
+    try:
+        with open(file_path, "rb") as file_obj:
+            return pickle.load(file_obj)
+
+    except Exception as e:
+        raise CustomException(e, sys)
